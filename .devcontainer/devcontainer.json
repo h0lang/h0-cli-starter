@@ -1,0 +1,5 @@
+{
+  "name": "H0 CLI starter",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode"
+}

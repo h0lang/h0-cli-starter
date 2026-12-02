@@ -36,3 +36,24 @@ jobs:
           name: h0-sha256-${{ runner.os }}-x64
           path: dist/h0-sha256*
           if-no-files-found: error
+
+  devcontainer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the Dev Container
+        shell: bash
+        run: |
+          devcontainer=(npm exec --yes --package=@devcontainers/cli@0.82.0 -- devcontainer)
+          "${devcontainer[@]}" up --workspace-folder .
+          "${devcontainer[@]}" exec --workspace-folder . sh -ec '
+            test "$(id -u)" -ne 0
+            command -v h0
+            h0 check src/sha256.h0
+            mkdir -p dist
+            h0 build src/sha256.h0 -o dist/h0-sha256
+            python3 -B tests/check_hash.py dist/h0-sha256
+          '
