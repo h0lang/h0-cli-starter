@@ -1,0 +1,38 @@
+name: Build and test H0 CLI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up H0
+        uses: h0lang/h0/.github/actions/setup-h0@1edf69c2daa532619afc21cffa917f002ba3d199
+        with:
+          version: v0.1.1
+      - name: Build and test the native binary
+        shell: pwsh
+        run: |
+          $null = New-Item -Path dist -ItemType Directory -Force
+          $binary = if ($env:RUNNER_OS -eq 'Windows') { 'dist/h0-sha256.exe' } else { 'dist/h0-sha256' }
+          h0 check src/sha256.h0
+          if ($LASTEXITCODE -ne 0) { throw 'H0 source check failed.' }
+          h0 build src/sha256.h0 -o $binary
+          if ($LASTEXITCODE -ne 0) { throw 'H0 build failed.' }
+          python -B tests/check_hash.py $binary
+          if ($LASTEXITCODE -ne 0) { throw 'SHA-256 tests failed.' }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h0-sha256-${{ runner.os }}-x64
+          path: dist/h0-sha256*
+          if-no-files-found: error
