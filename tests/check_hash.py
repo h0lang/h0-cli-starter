@@ -20,14 +20,21 @@ def main():
     assert_hash(command, b"")
     assert_hash(command, data)
     with tempfile.TemporaryDirectory(prefix="h0-cli-test-") as folder:
-        sample = Path(folder) / "release sample.bin"
-        sample.write_bytes(data)
-        assert_hash(command, data, sample)
+        filenames = [
+            "release sample.bin",
+            "\ud55c\uae00 \ud30c\uc77c.bin",
+            "caf\u00e9.bin",
+            "\U0001f916-agent.bin",
+        ]
+        for filename in filenames:
+            sample = Path(folder) / filename
+            sample.write_bytes(data)
+            assert_hash(command, data, sample)
         missing = Path(folder) / "missing.bin"
         bad = subprocess.run([str(command), str(missing)], capture_output=True, timeout=15)
         if bad.returncode != 2 or bad.stdout or not bad.stderr.startswith(b"sha256:"):
             raise AssertionError(f"Unexpected missing-file result: {bad}")
-    print("Passed SHA-256 checks for empty stdin, binary stdin, a file path with spaces, and a missing file.")
+    print("Passed SHA-256 checks for empty stdin, binary stdin, file paths with spaces, Korean, accented text and emoji, and a missing file.")
 
 
 if __name__ == "__main__":
