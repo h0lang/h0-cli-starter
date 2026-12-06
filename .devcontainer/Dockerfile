@@ -6,10 +6,10 @@ RUN if [ "$(dpkg --print-architecture)" != amd64 ]; then echo 'H0 v0.1.1 require
     && rm -rf /var/lib/apt/lists/*
 
 RUN curl --fail --silent --show-error --location --retry 3 \
-        https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-linux-x64-2026-12-03-r2.tar.gz \
+        https://github.com/h0lang/h0/releases/download/v0.1.1/h0-native-linux-x64-2026-12-05-r3.tar.gz \
         --output /tmp/h0-native-linux-x64.tar.gz \
     && printf '%s  %s\n' \
-        96659df3da38437b8f6acc0de7df77ec9e7a3573866ed39608a044b112732cd4 \
+        b765189a2bcb00de568fc14412e799ac76736f257d3627b8ae805dbb3ab8b5f7 \
         /tmp/h0-native-linux-x64.tar.gz | sha256sum --check \
     && tar -xzf /tmp/h0-native-linux-x64.tar.gz -C /opt \
     && rm /tmp/h0-native-linux-x64.tar.gz

@@ -31,7 +31,7 @@ jobs:
           "TMP=$validationTemp" >> $env:GITHUB_ENV
           "PSModuleAnalysisCachePath=$validationTemp/ps-cache" >> $env:GITHUB_ENV
       - name: Set up H0
-        uses: h0lang/h0/.github/actions/setup-h0@997255197e1ab624920427e32471d504004dee8e
+        uses: h0lang/h0/.github/actions/setup-h0@96fa479fc6c921ebfb430e22afe9517ac43446a9
         env:
           RUNNER_TEMP: ${{ runner.os == 'Windows' && format('{0}/.h0-ci-temp', github.workspace) || runner.temp }}
         with:

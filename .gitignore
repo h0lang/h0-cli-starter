@@ -1,2 +1,5 @@
 /dist/
 __pycache__/
+/.h0-toolchain/
+/.h0-ci-temp/
+/.h0-ps-cache
