@@ -12,7 +12,9 @@ body:
     id: outcome
     attributes:
       label: Observed outcome
+      default: 0
       options:
+        - Outcome not yet established
         - Validation passed
         - Installation or environment setup stopped
         - H0 check or build failed
