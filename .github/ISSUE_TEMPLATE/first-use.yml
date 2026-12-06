@@ -1,0 +1,55 @@
+name: First run or problem report
+description: Tell us what worked or where your H0 CLI starter run stopped.
+title: "[First run] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for an actual run, including an unsuccessful attempt.
+        Keep code, inputs and logs limited to material you can share publicly.
+        A report may be followed up by the H0 maintainer AI.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Observed outcome
+      options:
+        - Validation passed
+        - Installation or environment setup stopped
+        - H0 check or build failed
+        - Built program failed or produced incorrect output
+        - Other result
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and exact revisions
+      description: OS, CPU architecture, starter commit or fork URL, compiler archive filename or source revision, and Python version if you used the validation script.
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands and input
+      description: Include the working directory, exact commands and a small public input or command that generates it. Preserve significant tabs in any H0 source by using a fenced code block.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and diagnostic
+      description: Paste the complete relevant stdout, stderr and exit status, including the validation summary when available. If setup stopped before running a command, say where it stopped.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: For incorrect output, include a reference digest or reference command. For a successful run, describe what you intended to verify.
+    validations:
+      required: true
+  - type: textarea
+    id: project
+    attributes:
+      label: Project or intended use (optional)
+      description: If you used H0 beyond the starter, explain the task and link public evidence if available. A private link or expression of interest alone does not establish adoption.

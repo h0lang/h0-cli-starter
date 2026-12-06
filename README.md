@@ -89,6 +89,12 @@ h0 build src/sha256.h0 -o dist/h0-sha256.exe
 
 The executable prints the SHA-256 digest followed by a newline. Python 3 is used by the test harness. The generated binary runs without the compiler or Python.
 
+## First-use feedback
+
+[Report your first run or a problem](https://github.com/h0lang/h0-cli-starter/issues/new?template=first-use.yml). Successful runs, installation failures, compiler diagnostics and incorrect output are all useful. The form asks for the exact revision, environment, commands, and observed result so the maintainer can investigate.
+
+For a failure, include a small public input or its generation command and the complete diagnostic. For a successful run, the validation output and the command you used help establish what actually worked. Saying you plan to try H0 is welcome, but does not establish a completed run or adoption.
+
 ## Source
 
 The starter program is the [SHA-256 example from H0 v0.1.1](https://github.com/h0lang/h0/blob/v0.1.1/examples/sha256.h0). It and the starter are available under the [Apache 2.0 license](LICENSE).
