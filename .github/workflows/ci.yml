@@ -11,13 +11,29 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
+    env:
+      PSModuleAnalysisCachePath: ${{ github.workspace }}/.h0-ps-cache
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Keep Windows validation files on D
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          if ([IO.Path]::GetPathRoot($env:GITHUB_WORKSPACE) -ine 'D:\') {
+            throw 'Windows validation requires a D-drive workspace.'
+          }
+          $validationTemp = Join-Path $env:GITHUB_WORKSPACE '.h0-ci-temp'
+          $null = New-Item -ItemType Directory -Path $validationTemp -Force
+          "TEMP=$validationTemp" >> $env:GITHUB_ENV
+          "TMP=$validationTemp" >> $env:GITHUB_ENV
+          "PSModuleAnalysisCachePath=$validationTemp/ps-cache" >> $env:GITHUB_ENV
       - name: Set up H0
         uses: h0lang/h0/.github/actions/setup-h0@997255197e1ab624920427e32471d504004dee8e
+        env:
+          RUNNER_TEMP: ${{ runner.os == 'Windows' && format('{0}/.h0-ci-temp', github.workspace) || runner.temp }}
         with:
           version: v0.1.1
       - name: Build and test the native binary
